@@ -81,17 +81,8 @@ const Footer = () => {
           <p className="text-sm text-gray-500">
             © 2025 VANDA Cosmetics. Tous droits réservés.
           </p>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link to="/privacy" className="text-sm text-gray-500 hover:text-gray-700">
-              Politique de confidentialité
-            </Link>
-            <Link to="/terms" className="text-sm text-gray-500 hover:text-gray-700">
-              Conditions d'utilisation
-            </Link>
-            <Link to="/shipping" className="text-sm text-gray-500 hover:text-gray-700">
-              Livraison
-            </Link>
-          </div>
+          {/* Privacy policy, terms (CGV) and shipping links are hidden until those pages exist
+              (no /privacy, /terms or /shipping route in App.tsx). Restore them with the reviewed pages. */}
         </div>
       </div>
     </footer>
