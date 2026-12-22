@@ -8,7 +8,10 @@ ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
 RUN npm run build
 
-FROM nginx:alpine
+# Pinned (was nginx:alpine): bump deliberately. 1.30.x is the nginx stable branch.
+FROM nginx:1.30.9-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1/ || exit 1
